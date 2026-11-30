@@ -14,6 +14,7 @@ class ComposeParser:
                 services.append(current_service)
             elif current_service and line.startswith("image:"):
                 current_service.image = line.split(":", 1)[1].strip()
-            elif current_service and line.startswith("- "") and ":" in line:
-                current_service.ports.append(line.strip("- \""))
+            elif current_service and line.startswith("-") and ":" in line:
+                cleaned_port = "".join(ch for ch in line if ch not in ("-", chr(34), chr(39))).strip()
+                current_service.ports.append(cleaned_port)
         return services
