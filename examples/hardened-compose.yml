@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx:1.27.3-alpine
+    restart: unless-stopped
+    user: "101:101"
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/health"]
+    environment:
+      - API_URL=${API_URL}
+  api:
+    image: python:3.12.7-slim
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "8081:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}

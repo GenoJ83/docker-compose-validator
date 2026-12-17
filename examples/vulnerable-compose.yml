@@ -1,0 +1,15 @@
+services:
+  web:
+    image: nginx:latest
+    privileged: true
+    ports:
+      - "8080:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DB_PASSWORD=hardcoded_demo_val
+  api:
+    image: python:3.12-slim
+    network_mode: host
+    ports:
+      - "8080:8000"
